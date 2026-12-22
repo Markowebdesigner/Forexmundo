@@ -713,7 +713,7 @@ dialog.basic-dialog{display:none;position:fixed;z-index:20;top:7vh;max-height:86
 <a class="logo" href="#home" aria-label="ForexMundo home"><svg viewBox="51 6 225 42" aria-hidden="true"><use href="#art-earth"/></svg></a>
 <a href="#broker-check" class="check-nav"><svg class="icon"><use href="#shield"/></svg>Broker Check</a>
 <button id="menu" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobile-menu"><svg class="icon"><use href="#hamburger"/></svg></button>
-<nav id="primary" aria-label="Main"><a href="#brokers" id="navbrokers">Brokers</a><a href="#tools">Trading Tools</a><button data-article="courses">Forex Courses</button><button data-article="blog">Blog</button><button data-article="contact" class="outline contact">Contact</button></nav>
+<nav id="primary" aria-label="Main"><a href="#home">Home</a><a href="#brokers" id="navbrokers">Brokers</a><a href="#tools">Trading Tools</a><button data-article="courses">Forex Courses</button><button data-article="blog">Blog</button><button data-article="contact" class="outline contact">Contact</button></nav>
 </div>
 </header>
 <div id="mobile-menu" role="dialog" aria-label="Site menu" aria-modal="true" inert aria-hidden="true">
@@ -2041,4 +2041,16 @@ window.addEventListener('hashchange',checkShortcut)
  setInterval(()=>{if(!document.hidden&&(inView||demoStart!==null))resume()},1000)
 })()
 
-</script></body></html>
+</script><style>
+#primary [aria-current="page"], .drawer-pages [aria-current="page"], .check-nav[aria-current="page"] {color:var(--green-icon,#008542)!important;}
+#primary button.contact[aria-current="page"] {border-color:var(--green-icon,#008542)!important;}
+</style>
+<script>
+(()=>{const selector='#primary a, #primary button, .drawer-pages a, .drawer-pages button, .check-nav';
+let article=null;
+function update(){const section=location.hash.split('/')[0]||'#home';document.querySelectorAll(selector).forEach(el=>{const active=article?el.getAttribute('data-article')===article:el.getAttribute('href')===section;if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-article]');if(el){article=el.getAttribute('data-article');update();}else if(e.target.closest('a[href^="#"]')){article=null;update();}},true);
+window.addEventListener('hashchange',()=>{article=null;update();});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{article=null;update();}));update();})();
+</script>
+</body></html>
